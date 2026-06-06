@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endocrinou!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-controls">
+    <button class="icon-button" id="soundToggle" type="button" aria-label="Ativar ou desativar som" title="Som ligado">🔊</button>
+  </div>
+
+  <main class="game-shell" id="gameShell">
+    <section class="screen start-screen active" id="startScreen" aria-labelledby="startTitle">
+      <div class="start-layout">
+        <div class="logo-frame" aria-label="Logo do Instituto Federal do Acre">
+          <img src="ifac_logo.png" alt="Instituto Federal Acre Campus Xapuri">
+        </div>
+        <div class="hero-copy">
+          <div class="kicker">Memorize a sequência hormonal e sobreviva à jornada endócrina!</div>
+          <h1 id="startTitle">Endocrinou!</h1>
+          <p class="subtitle">Um desafio retrô de memória hormonal</p>
+          <p class="intro">Observe a sequência, escute o ritmo e repita todos os passos desde o início. Errou ou perdeu o foco? O sistema endócrino reinicia.</p>
+          <button class="primary-button" id="startButton" type="button" aria-label="Começar Endocrinou">Começar</button>
+          <p class="footer-credit">Professor Herzem Junior - Fisiologia Animal</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen menu-screen" id="menuScreen" aria-labelledby="menuTitle">
+      <div class="screen-header">
+        <div>
+          <div class="kicker">Escolha sua campanha</div>
+          <h2 id="menuTitle">Jornadas Endócrinas</h2>
+          <p>Simon hormonal: memorize, concentre-se e reproduza a sequência completa.</p>
+        </div>
+        <button class="small-button" id="backToStartButton" type="button" aria-label="Voltar à tela inicial">Início</button>
+      </div>
+      <div class="campaign-grid" id="campaignGrid"></div>
+    </section>
+
+    <section class="screen game-screen" id="gameScreen" aria-labelledby="gameTitle">
+      <div class="arcade-panel">
+        <div class="hud">
+          <div>
+            <h2 id="gameTitle">Campanha</h2>
+            <div class="hud-meta" id="roundInfo">Rodada 1 / 1</div>
+          </div>
+          <div class="small-actions">
+            <button class="small-button" id="repeatButton" type="button" aria-label="Repetir demonstração uma vez nesta rodada">Repetir demonstração</button>
+            <button class="small-button" id="menuButton" type="button" aria-label="Voltar ao menu de campanhas">Voltar ao menu</button>
+          </div>
+          <div class="progress-track" aria-label="Progresso da campanha">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="sequence-panel" id="sequencePanel" aria-live="polite">
+          <div class="sequence-idle">Observe a sequência hormonal.</div>
+        </div>
+
+        <div class="status-area" id="statusArea" aria-live="polite"></div>
+        <div class="choice-grid" id="choiceGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="message-overlay" id="messageOverlay" role="status" aria-live="assertive">
+    <div class="message-card" id="messageCard"></div>
+  </div>
+  <div class="confetti" id="confetti"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
+
